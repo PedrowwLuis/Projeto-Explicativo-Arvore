@@ -1,0 +1,71 @@
+
+=== 1. INSERCAO: 50, 30, 70, 20, 40, 60, 80 ===
+50
+|-- E: 30
+|   |-- E: 20
+|   `-- D: 40
+`-- D: 70
+    |-- E: 60
+    `-- D: 80
+Altura: 2
+
+=== 2. PERCURSOS ===
+Pre-ordem: 50 30 20 40 70 60 80 
+Em ordem:  20 30 40 50 60 70 80 
+Pos-ordem: 20 40 30 60 80 70 50 
+Largura:   50 30 70 20 40 60 80 
+
+=== 3. BUSCA BEM-SUCEDIDA ===
+Buscando 40: 50 -> 30 -> 40 -> ENCONTRADO
+
+=== 4. BUSCA MALSUCEDIDA ===
+Buscando 90: 50 -> 70 -> 80 -> null (NAO ENCONTRADO)
+
+=== 5. REMOVER 20 (no folha) ===
+Caso 1: 20 e folha. O pai deixa de apontar para ele.
+50
+|-- E: 30
+|   `-- D: 40
+`-- D: 70
+    |-- E: 60
+    `-- D: 80
+
+=== 6. REMOVER 30 (no com um filho) ===
+Caso 2: 30 tem um filho (40), que sobe.
+50
+|-- E: 40
+`-- D: 70
+    |-- E: 60
+    `-- D: 80
+
+=== 7. REMOVER 50 (no com dois filhos) ===
+Caso 3: 50 tem dois filhos. Sucessor: 60.
+Caso 1: 60 e folha. O pai deixa de apontar para ele.
+60
+|-- E: 40
+`-- D: 70
+    `-- D: 80
+
+=== 8. PERCURSOS DEPOIS DAS REMOCOES ===
+Pre-ordem: 60 40 70 80 
+Em ordem:  40 60 70 80 
+Pos-ordem: 40 80 70 60 
+
+=== 9. CASOS DE BORDA ===
+Valor 60 ja existe: ignorado.
+Valor 99 nao esta na arvore.
+
+=== 10. MESMOS NUMEROS, INSERIDOS EM ORDEM CRESCENTE ===
+20
+`-- D: 30
+    `-- D: 40
+        `-- D: 50
+            `-- D: 60
+                `-- D: 70
+                    `-- D: 80
+Altura: 6
+Buscando 80: 20 -> 30 -> 40 -> 50 -> 60 -> 70 -> 80 -> ENCONTRADO
+
+Comparando com a ordem original:
+Altura: 2
+Buscando 80: 50 -> 70 -> 80 -> ENCONTRADO
